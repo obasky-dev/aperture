@@ -1,0 +1,100 @@
+/*
+ * Window kit, part 1 of 3: window frame and chrome.
+ *
+ *   <section class="window" data-name="invoices" data-title="Invoices"
+ *            data-platform="macos" data-size="1440x900"
+ *            data-theme="dark" data-density="comfortable" data-menubar="true">
+ *
+ *   data-platform   macos | windows | linux
+ *   data-size       1440x900 | 1280x800 | 1024x700 | 800x600 | 2560x1440
+ *   data-theme      light | dark
+ *   data-density    comfortable (40px rows) | compact (32px) | dense (28px)
+ *   data-focus      window | inactive
+ *   data-menubar    adds a global menu bar strip above the window (macOS)
+ *
+ * Structure comes from 1px rules and background shifts. Shadows are for things
+ * that float: popovers, the palette, a dragged item.
+ */
+
+:root {
+  --sf: -apple-system, "SF Pro Text", "Segoe UI Variable", system-ui, sans-serif;
+  --ny: ui-serif, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", monospace;
+
+  --chrome: #ECEAE4;
+  --ground: #F7F5F0;
+  --raised: #FFFDF9;
+  --ink: #1A1815;
+  --ink-2: #5A554B;
+  --ink-3: #847E71;
+  --rule: #D8D3C6;
+  --sel: #2F4B7C;
+  --sel-ink: #FFFFFF;
+  --accent: #9C3A26;
+  --hover: rgba(26, 24, 21, .05);
+  --press: rgba(26, 24, 21, .10);
+
+  --radius-s: 5px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px;
+
+  --row-h: 40px;
+  --toolbar-h: 44px;
+  --titlebar-h: 28px;
+  --sidebar-w: 240px;
+  --inspector-w: 320px;
+  --statusbar-h: 24px;
+  --body-size: 14px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+.window {
+  position: relative; display: flex; flex-direction: column;
+  width: 1440px; height: 900px; flex: none;
+  background: var(--ground); color: var(--ink);
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.18);
+  isolation: isolate;
+  container-type: size;
+}
+
+.window[data-size="1440x900"] { width: 1440px; height: 900px; }
+.window[data-size="1280x800"] { width: 1280px; height: 800px; }
+.window[data-size="1024x700"] { width: 1024px; height: 700px; }
+.window[data-size="800x600"]  { width: 800px;  height: 600px; }
+.window[data-size="2560x1440"]{ width: 2560px; height: 1440px; }
+
+.window[data-density="compact"] { --row-h: 32px; --body-size: 13px; --toolbar-h: 40px; }
+.window[data-density="dense"]   { --row-h: 28px; --body-size: 12px; --toolbar-h: 36px; }
+
+.window[data-focus="inactive"] { color: var(--ink-2); }
+.window[data-focus="inactive"] .titlebar { background: color-mix(in srgb, var(--chrome) 80%, #b9b6ae); }
+.window[data-focus="inactive"] .sidebar .item.is-selected { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-2); }
+
+/* dark: a second design, elevation goes lighter */
+.window[data-theme="dark"] {
+  --chrome: #16181C; --ground: #0F1114; --raised: #1B1E23;
+  --ink: #EAE7DF; --ink-2: #A8A399; --ink-3: #7C786F; --rule: #2A2D33;
+  --sel: #3E63A8; --sel-ink: #FFFFFF; --accent: #D0705A;
+  --hover: rgba(255,255,255,.06); --press: rgba(255,255,255,.12);
+}
+
+.titlebar {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  height: var(--titlebar-h); padding: 0 10px;
+  background: var(--chrome); border-bottom: 1px solid var(--rule);
+  font-size: 13px; font-weight: 600; letter-spacing: -.1px;
+  user-select: none;
+}
+.window[data-platform="macos"] .titlebar { justify-content: center; }
+.window[data-platform="windows"] .titlebar { height: 32px; padding-left: 12px; }
+.window[data-platform="linux"] .titlebar { height: 46px; padding: 0 8px 0 12px; font-size: 14px; font-weight: 500; }
+
+.titlebar .tb-title { flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.window[data-platform="windows"] .titlebar .tb-title,
+.window[data-platform="linux"] .titlebar .tb-title { text-align: left; }
