@@ -1,0 +1,77 @@
+/*
+ * Aperture: the product layer on top of the window kit.
+ * Tokens come from DIRECTION.md: a darkroom, warm near-black, one amber accent
+ * meaning "waiting on a person", rules instead of boxes.
+ */
+
+:root {
+  --sf: "Instrument Sans", -apple-system, system-ui, sans-serif;
+  --ny: "Newsreader", ui-serif, Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.window, .window[data-theme="dark"] {
+  --chrome: #17150F; --ground: #100E0B; --raised: #1C1913;
+  --ink: #F1EBDF; --ink-2: #A9A294; --ink-3: #837C6E;
+  --rule: #2A261E; --accent: #D99A4E; --accent-ink: #171306;
+  --sel: rgba(241,235,223,.10); --sel-ink: #F1EBDF;
+  --hover: rgba(241,235,223,.05); --press: rgba(241,235,223,.11);
+}
+.window[data-theme="light"] {
+  --chrome: #E8E4DA; --ground: #F5F2EA; --raised: #FFFCF5;
+  --ink: #191713; --ink-2: #575247; --ink-3: #807A6D;
+  --rule: #D7D1C2; --accent: #8A4B14; --accent-ink: #FFF8EE;
+  --sel: rgba(25,23,19,.09); --sel-ink: #191713;
+  --hover: rgba(25,23,19,.05); --press: rgba(25,23,19,.10);
+}
+
+/* the menu bar band belongs to the window, not to the desktop */
+.menubar { background: var(--chrome); color: var(--ink); border-bottom: 1px solid var(--rule); height: 26px; }
+.window .scrim { position: absolute; inset: 0; background: rgba(6,5,3,.52); z-index: 8; }
+.window .palette { z-index: 9; }
+
+/* selection is a neutral tint with an accent edge, never an accent fill */
+.window .row.is-selected, .window .card.is-selected {
+  background: var(--sel); color: var(--sel-ink);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.window .tbtn.is-primary { background: var(--accent); color: var(--accent-ink); }
+.sidebar .item.is-selected { background: var(--sel); color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); font-weight: 500; }
+.sidebar .item.is-selected .count { color: var(--ink-3); }
+
+/* ---------------------------------------------------------------- page */
+body {
+  display: block; margin: 0; padding: 0 0 64px;
+  background: #6E6B63; color: #E4E0D6;
+  font: 400 14px/1.4 var(--sf);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: auto;
+}
+.sheet { display: inline-block; min-width: 100%; padding: 0 40px; box-sizing: border-box; }
+
+.topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 20px 0 18px; margin-bottom: 26px;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  font: 500 12px/1 var(--mono); letter-spacing: .04em; color: #E4E0D6;
+}
+.topbar .mark {
+  width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #D99A4E; position: relative;
+}
+.topbar .mark::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #D99A4E; }
+.topbar b { color: #FFFDF7; font-weight: 500; }
+.topbar .links { margin-left: auto; display: flex; gap: 16px; }
+.topbar a { color: #C9C4B8; text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid transparent; }
+.topbar a:hover { color: #FFFDF7; border-bottom-color: #D99A4E; }
+.topbar a[aria-current="page"] { color: #FFFDF7; border-bottom-color: #D99A4E; }
+
+.plate { margin: 0 0 26px; }
+.plate .cap { font: 500 12px/1.5 var(--mono); color: #B7B2A5; letter-spacing: .03em; margin: 10px 2px 0; }
+.plate .cap b { color: #FFFDF7; font-weight: 500; }
+.plate .cap span { margin-left: 10px; }
+
+.note {
+  margin: 40px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.16);
+  font: 400 12px/1.6 var(--mono); color: #A8A294; max-width: 720px;
+}
+.note a { color: #E4E0D6; }
