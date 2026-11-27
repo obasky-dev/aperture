@@ -1,0 +1,71 @@
+/*
+ * Window kit, part 3: data surfaces and states.
+ */
+
+.table { display: flex; flex-direction: column; height: 100%; }
+.th, .row {
+  display: grid; align-items: center; gap: 0;
+  grid-template-columns: 2.2fr 1.2fr 1fr 1fr 40px;
+  padding: 0 var(--space-4);
+}
+.th {
+  flex: none; height: 32px; border-bottom: 1px solid var(--rule);
+  font-size: 12px; font-weight: 600; color: var(--ink-2); background: var(--ground);
+}
+.row { height: var(--row-h); border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); font-size: var(--body-size); }
+.row:hover { background: var(--hover); }
+.row.is-selected { background: var(--sel); color: var(--sel-ink); }
+.row.is-selected .muted { color: inherit; opacity: .85; }
+.th .num, .td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 12px; }
+.muted { color: var(--ink-2); }
+.rule-t { border-top: 1px solid var(--rule); }
+
+/* focus ring: never removed; 2px, offset, 3:1 */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-s);
+}
+
+.empty {
+  margin: auto; max-width: 420px; text-align: center; padding: var(--space-6);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+}
+.empty .title { font-size: 16px; font-weight: 600; }
+.empty .desc { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+
+.banner {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: 8px var(--space-4); font-size: 13px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--ground));
+  border-bottom: 1px solid var(--rule);
+}
+
+.palette {
+  position: absolute; top: 14%; left: 50%; transform: translateX(-50%);
+  width: 560px; background: var(--raised); border: 1px solid var(--rule);
+  border-radius: var(--radius-l); box-shadow: 0 24px 64px rgba(0,0,0,.35);
+  overflow: hidden; z-index: 50; font-size: 14px;
+}
+.palette input {
+  width: 100%; height: 48px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--rule);
+  background: transparent; color: var(--ink); font: inherit; outline: none;
+}
+.palette .group { padding: 8px 8px 4px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.palette .cmd { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 6px; }
+.palette .cmd.is-active { background: var(--sel); color: var(--sel-ink); }
+.palette .kbd { margin-left: auto; font-size: 11px; color: var(--ink-3); font-family: var(--mono); }
+.palette .cmd.is-active .kbd { color: inherit; opacity: .8; }
+
+/* macOS global menu bar strip, only when data-menubar is set */
+.menubar {
+  display: flex; gap: 18px; align-items: center;
+  height: 24px; padding: 0 16px; background: color-mix(in srgb, var(--chrome) 70%, #fff);
+  border-radius: 10px 10px 0 0; font-size: 13px; color: var(--ink);
+}
+.menubar .apple { font-size: 14px; }
+
+.i { width: 16px; height: 16px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
