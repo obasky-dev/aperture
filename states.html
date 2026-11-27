@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperture — States</title>
+<link rel="stylesheet" href="vendor/kit-window.css">
+<link rel="stylesheet" href="vendor/kit-body.css">
+<link rel="stylesheet" href="vendor/kit-states.css">
+<link rel="stylesheet" href="vendor/aperture.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head><body>
+<div class="sheet">
+
+<div class="topbar">
+  <span class="mark"></span>
+  <b>Aperture</b>
+  <span>Nordlys Studio</span>
+  <span class="links">
+    <a href="index.html">Shoots</a>
+    <a href="board.html">Board</a>
+    <a href="states.html" aria-current="page">States</a>
+  </span>
+</div>
+
+<div class="plate">
+  <div class="cap"><b>06 · States</b> — 1280 × 800 · macOS · dark<span>first run, offline, and an inspector with nothing to hold</span></div>
+
+<section class="window" data-name="06-empty-offline-1280" data-title="Aperture — Shoots"
+         data-platform="macos" data-size="1280x800" data-theme="dark" data-density="comfortable">
+  <div class="titlebar"></div>
+  <div class="toolbar">
+    <span class="group"><span class="seg"><button class="on">Shoots</button><button>Board</button></span></span>
+    <span class="spacer"></span>
+    <button class="tbtn is-primary">New shoot</button>
+  </div>
+  <div class="body">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark"></span> Nordlys Studio</div>
+      <div class="section">Work</div>
+      <div class="item"><svg class="i" viewBox="0 0 16 16"><path d="M2 4h12v9H2z"/><path d="M2 7h12"/></svg>Inbox <span class="count">0</span></div>
+      <div class="item is-selected"><svg class="i" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/></svg>Shoots <span class="count">0</span></div>
+      <div class="item"><svg class="i" viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></svg>Selects <span class="count">0</span></div>
+      <div class="foot"><div class="item">Archive <span class="count">0</span></div></div>
+    </aside>
+    <div class="split-h"></div>
+    <div class="content">
+      <div class="banner">
+        <svg class="i" viewBox="0 0 16 16" style="flex:none"><path d="M2 12h12M4 12V6a4 4 0 018 0v6"/><path d="M3 3l10 10"/></svg>
+        Offline — 3 edits are queued. They'll sync when the connection is back.
+        <span class="retry">Retry now</span>
+      </div>
+      <div class="scroll" style="display:grid">
+        <div class="empty">
+          <div class="empty-copy">
+            <h2 style="font-size:22px">No shoots yet.</h2>
+            <p>Create one and Aperture will watch the import folder, cull the frames and send the proof when you're ready.</p>
+            <div class="actions">
+              <button class="tbtn is-primary" style="height:28px">New shoot</button>
+              <button class="ghost">Import Lightroom catalogue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="split-h"></div>
+    <aside class="inspector">
+      <div class="muted" style="font-size:12px">Nothing selected</div>
+      <div class="muted" style="font-size:12px;margin-top:4px;color:var(--ink-3)">Select a shoot to see its cover, delivery checklist and capture details.</div>
+    </aside>
+  </div>
+  <div class="statusbar"><span>0 shoots</span><span class="right"><span style="color:var(--accent)">Offline · 3 queued</span></span></div>
+</section>
+</div>
+
+<p class="note">The frame a demo never shows. Two states are still missing and named in the critique: loading rows for a slow thumb sync, and the unplugged-drive error, which belongs inline above the table rather than in a modal.</p>
+</div>
+<script src="vendor/desktop.js"></script>
+</body></html>
