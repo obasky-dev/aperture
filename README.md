@@ -4,13 +4,27 @@ A proofing workspace for small commercial photography studios: open a shoot, mar
 
 **Live:** https://obasky-dev.github.io/aperture/
 
-## What is in here
+## The pages
 
-- `index.html` — six windows of one product: the shoots table at 1440 and 1024, the command palette, the light register, the delivery board, and the empty plus offline states.
-- `vendor/` — the desktop window kit the skill ships: platform metrics, real traffic lights, the container-query collapse, keyed off `data-platform`, `data-size`, `data-theme`, `data-density`.
+- **Shoots** — `index.html`. The three-pane window at 1440, then the same window at 1024 (inspector drops, sidebar narrows), with the command palette open, and in the light register. The variants are cloned from the one window by `vendor/clones.js`, so there is a single source of truth.
+- **Board** — `board.html`. The delivery board: three states, the shoot's own frame on each card.
+- **States** — `states.html`. First run, an offline banner with queued edits, and an inspector holding nothing.
+
+## The kit
+
+`vendor/` is the window kit the skill ships, split so it can be read:
+
+- `kit-window.css` — frame, size and density switches, titles, the dark theme
+- `kit-body.css` — traffic lights and caption buttons, toolbar, sidebar, inspector, status bar
+- `kit-states.css` — tables, focus ring, empty and error states, palette, menu bar
+- `aperture.css` — this product's tokens, page frame, nav
+- `surfaces.css` — this product's components: table, inspector, board cards
+- `desktop.js` — injects the platform's chrome; `clones.js` — the variant renders
+
+Platform behaviour is keyed off `data-platform`, `data-size`, `data-theme`, `data-density`; no window hand-draws its own chrome.
 
 ## Honest notes
 
-- The photographs are Picsum stand-ins; the build uses the studio's own frames.
-- Off macOS the UI face falls back to Instrument Sans, which stands in for SF Pro.
-- This is round 1. The critique names five open defects, including no drawn focus state and no loading or error frame.
+- The photographs are Picsum stand-ins; the studio's own frames go here.
+- Off macOS the UI face falls back to Instrument Sans, standing in for SF Pro.
+- This is round 1. The critique names five open defects, including no drawn focus state and no loading frame.
