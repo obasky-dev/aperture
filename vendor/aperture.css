@@ -1,7 +1,10 @@
+@import url("surfaces.css");
+
 /*
  * Aperture: the product layer on top of the window kit.
  * Tokens come from DIRECTION.md: a darkroom, warm near-black, one amber accent
  * meaning "waiting on a person", rules instead of boxes.
+ * surfaces.css (imported above) holds the product components.
  */
 
 :root {
@@ -55,9 +58,7 @@ body {
   border-bottom: 1px solid rgba(255,255,255,.16);
   font: 500 12px/1 var(--mono); letter-spacing: .04em; color: #E4E0D6;
 }
-.topbar .mark {
-  width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #D99A4E; position: relative;
-}
+.topbar .mark { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #D99A4E; position: relative; }
 .topbar .mark::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #D99A4E; }
 .topbar b { color: #FFFDF7; font-weight: 500; }
 .topbar .links { margin-left: auto; display: flex; gap: 16px; }
